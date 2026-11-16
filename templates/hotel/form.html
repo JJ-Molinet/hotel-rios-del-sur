@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card narrow"><p class="eyebrow">HOTEL RÍOS DEL SUR</p><h1>{{ titulo }}</h1>{% if descripcion %}<p>{{ descripcion }}</p>{% endif %}<form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ boton|default:'Guardar' }}</button></form></section>{% endblock %}

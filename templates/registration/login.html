@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="card narrow"><p class="eyebrow">PERSONAL DEL HOTEL</p><h1>Bienvenido de nuevo</h1><p>Ingresa con tu cuenta de recepción o administración.</p><form method="post">{% csrf_token %}{{ form.as_p }}<input type="hidden" name="next" value="{{ next }}"><button>Ingresar</button></form></section>{% endblock %}
