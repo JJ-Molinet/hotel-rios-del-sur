@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
 SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', 'solo-pruebas-locales-no-usar-en-produccion')
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
 if not DEBUG and SECRET_KEY == 'solo-pruebas-locales-no-usar-en-produccion':
     raise RuntimeError('Configure DJANGO_SECRET_KEY para producción.')
 ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost').split(',')
