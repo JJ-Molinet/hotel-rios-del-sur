@@ -53,5 +53,5 @@ class Reserva(models.Model):
     creada=models.DateTimeField(auto_now_add=True)
     class Meta:
         ordering=['-creada']
-        constraints=[models.CheckConstraint(condition=models.Q(salida__gt=models.F('entrada')),name='reserva_salida_posterior_entrada'),models.CheckConstraint(condition=models.Q(personas__gte=1),name='reserva_minimo_una_persona')]
+        constraints=[models.CheckConstraint(check=models.Q(salida__gt=models.F('entrada')),name='reserva_salida_posterior_entrada'),models.CheckConstraint(check=models.Q(personas__gte=1),name='reserva_minimo_una_persona')]
     def __str__(self): return f'Reserva {self.codigo} - Habitación {self.habitacion.numero}'
